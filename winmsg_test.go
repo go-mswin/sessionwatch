@@ -143,7 +143,8 @@ func TestWatchWindowNeverBlocks(t *testing.T) {
 func TestWatchWindowErrors(t *testing.T) {
 	boom := errors.New("boom")
 	if _, err := watchWindow(context.Background(), func(func(uint32, uintptr)) (nativeWindow, error) {
-		return nil, boom
+		// A usable window beside the error: only the guard stops the watch.
+		return &fakeWindow{stop: make(chan struct{})}, boom
 	}); !errors.Is(err, boom) {
 		t.Errorf("create error: %v", err)
 	}
