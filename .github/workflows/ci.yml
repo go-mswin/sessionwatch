@@ -117,8 +117,10 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
+      - name: Install govulncheck (built for the runner)
+        run: GOBIN="$RUNNER_TEMP/bin" go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
       - name: govulncheck (windows/amd64 build graph)
         env:
           GOOS: windows
           GOARCH: amd64
-        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+        run: '"$RUNNER_TEMP/bin/govulncheck" ./...'
